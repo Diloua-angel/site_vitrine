@@ -1,0 +1,112 @@
+/* VARIABLES */
+:root {
+    --primary-green: #2d5a27;
+    --light-green: #e8f5e9;
+    --white: #ffffff;
+    --cream: #fdfbf7;
+    --text-dark: #1a1a1a;
+    --transition: 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* RESET ET BASE */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--text-dark);
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+/* --- BOUTONS PROFESSIONNELS (CTA) --- */
+.btn-main {
+    background-color: var(--primary-green);
+    color: white !important;
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: var(--transition);
+    border: 2px solid var(--primary-green);
+    display: inline-block;
+}
+
+.btn-main:hover {
+    background-color: transparent;
+    color: var(--primary-green) !important;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(45, 90, 39, 0.15);
+}
+
+.btn-outline {
+    border: 2px solid var(--primary-green);
+    color: var(--primary-green) !important;
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: var(--transition);
+    display: inline-block;
+}
+
+.btn-outline:hover {
+    background-color: var(--primary-green);
+    color: white !important;
+}
+
+/* --- LOGO --- */
+.logo-img {
+    object-fit: contain;
+    transition: 0.3s;
+}
+
+/* --- ANIMATIONS --- */
+.animate-float {
+    animation: floating 3.5s ease-in-out infinite;
+}
+
+@keyframes floating {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(2deg); }
+}
+
+/* --- SECTIONS REVEAL --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: 1.2s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- GALERIE --- */
+.gallery-img {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 20px;
+    transition: 0.5s var(--transition);
+    cursor: pointer;
+}
+
+.gallery-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+/* --- AJUSTEMENTS RESPONSIVE --- */
+@media (max-width: 768px) {
+    .logo-img {
+        height: 35px;
+    }
+    
+    .hero-content h1 {
+        font-size: 2.8rem;
+    }
+}
